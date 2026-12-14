@@ -6,6 +6,16 @@ to use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
+### Fixed
+
+- Support explicit credential files, gcloud ADC, ambient ADC/service identities, and
+  active gcloud user sessions in a deterministic order.
+- Allow the project browser to start without a configured default project.
+- Fall back to `gcloud projects list` when Resource Manager project discovery is
+  unavailable or unexpectedly empty.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
@@ -18,5 +28,6 @@ to use [Semantic Versioning](https://semver.org/).
 - Catppuccin Mocha-inspired terminal palette.
 - Automated tests, coverage enforcement, linting, typing, packaging, and CI.
 
-[Unreleased]: https://github.com/TobyKillen/gcscope/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/TobyKillen/gcscope/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/TobyKillen/gcscope/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/TobyKillen/gcscope/releases/tag/v1.0.0

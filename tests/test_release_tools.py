@@ -8,8 +8,8 @@ from pathlib import Path
 from gcscope import __version__
 
 
-def test_version_is_v1() -> None:
-    assert __version__ == "1.0.0"
+def test_version_is_current_release() -> None:
+    assert __version__ == "1.0.1"
 
 
 def test_checksum_manifest(tmp_path: Path) -> None:

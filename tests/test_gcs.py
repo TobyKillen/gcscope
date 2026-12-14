@@ -94,6 +94,30 @@ def test_list_projects_ignores_invalid_records(monkeypatch: pytest.MonkeyPatch) 
     ]
 
 
+def test_list_projects_falls_back_to_gcloud(monkeypatch: pytest.MonkeyPatch) -> None:
+    client = make_client()
+    monkeypatch.setattr(client, "_get_pages", lambda *_: [{"projects": []}])
+    monkeypatch.setattr(
+        client,
+        "_list_projects_with_gcloud",
+        lambda: [{"projectId": "gcloud-project", "name": "From gcloud"}],
+    )
+
+    projects = client.list_projects()
+
+    assert len(projects) == 1
+    assert projects[0].project_id == "gcloud-project"
+
+
+def test_gcloud_project_listing_parses_json(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "gcscope.gcs.subprocess.run",
+        Mock(return_value=Mock(stdout='[{"projectId":"one","name":"One"}]')),
+    )
+
+    assert GCSClient._list_projects_with_gcloud()[0]["projectId"] == "one"
+
+
 def test_list_objects_combines_prefixes_and_objects(monkeypatch: pytest.MonkeyPatch) -> None:
     client = make_client()
     captured: dict[str, object] = {}

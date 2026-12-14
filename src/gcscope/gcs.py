@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import subprocess
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -64,11 +66,20 @@ class GCSClient:
         ]
 
     def list_projects(self) -> list[Project]:
-        pages = self._get_pages(
-            f"{RESOURCE_MANAGER_API}/projects",
-            {"filter": "lifecycleState:ACTIVE", "pageSize": 200},
-        )
-        projects = [item for page in pages for item in page.get("projects", [])]
+        api_error: requests.RequestException | None = None
+        try:
+            pages = self._get_pages(
+                f"{RESOURCE_MANAGER_API}/projects",
+                {"filter": "lifecycleState:ACTIVE", "pageSize": 200},
+            )
+            projects = [item for page in pages for item in page.get("projects", [])]
+        except requests.RequestException as exc:
+            api_error = exc
+            projects = []
+        if not projects:
+            projects = self._list_projects_with_gcloud()
+        if not projects and api_error is not None:
+            raise api_error
         return sorted(
             [
                 Project(
@@ -81,6 +92,27 @@ class GCSClient:
             ],
             key=lambda project: (project.name.casefold(), project.project_id.casefold()),
         )
+
+    @staticmethod
+    def _list_projects_with_gcloud() -> list[dict[str, Any]]:
+        try:
+            result = subprocess.run(
+                [
+                    "gcloud",
+                    "projects",
+                    "list",
+                    "--filter=lifecycleState:ACTIVE",
+                    "--format=json(projectId,name,projectNumber)",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            payload = json.loads(result.stdout)
+        except (FileNotFoundError, subprocess.SubprocessError, json.JSONDecodeError):
+            return []
+        return payload if isinstance(payload, list) else []
 
     def list_objects(self, bucket: str, prefix: str = "") -> list[Entry]:
         pages = self._get_pages(

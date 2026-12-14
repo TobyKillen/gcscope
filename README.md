@@ -34,14 +34,24 @@ python3 -m venv .venv
 .venv/bin/gcscope
 ```
 
-If credentials are missing:
+GCScope tries Google authentication in this order:
+
+1. `GOOGLE_APPLICATION_CREDENTIALS` (service account, external account, or workload identity)
+2. gcloud Application Default Credentials
+3. the standard ADC chain (including attached compute/service identities)
+4. the active `gcloud auth login` user account
+
+For local development, either login method works:
 
 ```bash
 gcloud auth application-default login
-gcloud config set project YOUR_PROJECT_ID
+# or
+gcloud auth login
 ```
 
-You can override the detected project with `gcscope --project PROJECT_ID`.
+No default project is required to browse projects. You can optionally set one with
+`gcloud config set project YOUR_PROJECT_ID` or override it with
+`gcscope --project PROJECT_ID`.
 
 GCScope requests read-only Google Cloud scopes and does not inspect or store
 credential contents.
