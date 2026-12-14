@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gcscope"
-version = "0.1.0"
+version = "1.0.0"
 description = "A polished, open-source terminal viewer for Google Cloud Storage."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -36,6 +36,7 @@ dependencies = [
 dev = [
   "build>=1.2",
   "mypy>=1.14",
+  "pyinstaller>=6.22,<7",
   "pytest>=8.3",
   "pytest-cov>=6",
   "ruff>=0.9",

@@ -6,6 +6,8 @@ to use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
 ### Added
 
 - Read-only, keyboard-first GCS terminal browser.
@@ -16,4 +18,5 @@ to use [Semantic Versioning](https://semver.org/).
 - Catppuccin Mocha-inspired terminal palette.
 - Automated tests, coverage enforcement, linting, typing, packaging, and CI.
 
-[Unreleased]: https://github.com/TobyKillen/gcscope/commits/master
+[Unreleased]: https://github.com/TobyKillen/gcscope/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/TobyKillen/gcscope/releases/tag/v1.0.0
