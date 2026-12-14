@@ -63,7 +63,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
           Compress-Archive -Path dist/gcscope.exe -DestinationPath "artifacts/gcscope-$env:GITHUB_REF_NAME-${{ matrix.target }}.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: gcscope-${{ matrix.target }}
           path: artifacts/*
@@ -79,7 +79,7 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install --upgrade pip build
       - run: python -m build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: python-package
           path: dist/*
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           path: release-assets
           merge-multiple: true
