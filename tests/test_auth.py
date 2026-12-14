@@ -11,9 +11,7 @@ from gcscope import auth
 
 def test_discover_auth_prefers_explicit_project(monkeypatch: pytest.MonkeyPatch) -> None:
     credentials = Mock()
-    monkeypatch.setattr(
-        auth, "_discover_credentials", lambda: (credentials, "adc-project", "test")
-    )
+    monkeypatch.setattr(auth, "_discover_credentials", lambda: (credentials, "adc-project", "test"))
     monkeypatch.setattr(
         auth,
         "_gcloud_value",
@@ -29,9 +27,7 @@ def test_discover_auth_prefers_explicit_project(monkeypatch: pytest.MonkeyPatch)
 
 
 def test_discover_auth_project_precedence(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(
-        auth, "_discover_credentials", lambda: (Mock(), "adc-project", "test")
-    )
+    monkeypatch.setattr(auth, "_discover_credentials", lambda: (Mock(), "adc-project", "test"))
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "environment-project")
     monkeypatch.setenv("GCLOUD_PROJECT", "legacy-project")
     monkeypatch.setattr(auth, "_gcloud_value", lambda _: "gcloud-project")
