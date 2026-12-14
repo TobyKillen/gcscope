@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gcscope"
+version = "0.1.0"
+description = "A polished, open-source terminal viewer for Google Cloud Storage."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Toby Killen" }]
+keywords = ["gcp", "gcs", "google-cloud-storage", "terminal", "tui"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = [
+  "google-auth>=2.38,<3",
+  "requests>=2.32,<3",
+  "textual>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-cov>=6",
+  "ruff>=0.9",
+  "types-requests>=2.32",
+]
+
+[project.urls]
+Homepage = "https://github.com/TobyKillen/gcscope"
+Repository = "https://github.com/TobyKillen/gcscope"
+Issues = "https://github.com/TobyKillen/gcscope/issues"
+Changelog = "https://github.com/TobyKillen/gcscope/blob/master/CHANGELOG.md"
+
+[project.scripts]
+gcscope = "gcscope.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gcscope"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.coverage.run]
+branch = true
+source = ["gcscope"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["gcscope"]
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true
+

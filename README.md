@@ -1,0 +1,111 @@
+# GCScope
+
+[![CI](https://github.com/TobyKillen/gcscope/actions/workflows/ci.yml/badge.svg)](https://github.com/TobyKillen/gcscope/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-cba6f7.svg)](LICENSE)
+
+A fast, keyboard-first terminal viewer for Google Cloud Storage. GCScope uses
+Google Application Default Credentials already configured on your machine and
+starts in read-only mode.
+
+GCScope starts at the project list. The navigation hierarchy is:
+
+```text
+Projects → Buckets → Bucket root → Folder → Nested folder → Files
+```
+
+Use `/` to filter the current level, `Enter` to drill in, and `Esc` to move
+back exactly one level. Repeated `Esc` always returns to Projects.
+
+## Run locally
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/gcscope
+```
+
+If credentials are missing:
+
+```bash
+gcloud auth application-default login
+gcloud config set project YOUR_PROJECT_ID
+```
+
+You can override the detected project with `gcscope --project PROJECT_ID`.
+
+GCScope requests read-only Google Cloud scopes and does not inspect or store
+credential contents.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| `j` / `k`, arrows | Move |
+| `Enter` | Open bucket or prefix |
+| `Backspace` | Go back |
+| `Esc` | Clear the active mode or move back one level |
+| `/` | Filter the current view |
+| `:` | Open the command palette |
+| `r` | Refresh |
+| `?` | Toggle help |
+| `q` | Quit |
+
+## Commands
+
+Press `:` to enter the inline command mode. Like k9s and Sofka, routine input
+stays attached to the resource view instead of opening a modal.
+
+Commands support live suggestions and shell-style completion. Press `Tab` to
+complete or cycle matching commands and `Shift+Tab` to cycle backwards.
+
+- `:projects` — browse and search all accessible projects
+- `:project PROJECT_ID` — switch directly to a project
+- `:po`, `:proj`, `:p` — short aliases for the project picker
+- `:buckets`, `:bu` — return to the selected project's buckets
+- `:bucket BUCKET_NAME` — open a bucket directly
+- `:refresh` — reload the current view
+- `:filter` — filter the current bucket or prefix
+- `:help` — show keyboard and command help
+- `:quit` — exit GCScope
+
+The interaction model follows familiar k9s conventions: `:` enters command
+mode, `/` starts filtering, `Esc` cancels and clears the active filter, and
+`j`/`k` or the arrow keys move through resources.
+
+The resource view refreshes asynchronously every two seconds. The last
+successful refresh time is displayed in the status bar; API requests never
+block keyboard input or terminal rendering.
+
+The default palette follows Sofka's Catppuccin Mocha styling. Project selection,
+commands, filters, help, errors, and refresh feedback all remain in the main
+terminal view. Modal dialogs are reserved for future destructive-action
+confirmations.
+
+## Development
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+.venv/bin/ruff format --check .
+.venv/bin/ruff check .
+.venv/bin/mypy src
+.venv/bin/pytest --cov=gcscope --cov-report=term-missing
+.venv/bin/python -m build
+```
+
+Tests use deterministic fake Google APIs and do not require credentials or
+network access. See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete
+development and pull-request process.
+
+## Contributing and support
+
+- Read the [contribution guide](CONTRIBUTING.md).
+- Follow the [code of conduct](CODE_OF_CONDUCT.md).
+- Report vulnerabilities using the private process in [SECURITY.md](SECURITY.md).
+- File reproducible bugs and feature proposals using the GitHub issue templates.
+
+## Licence
+
+GCScope is released under the [MIT License](LICENSE).
+
