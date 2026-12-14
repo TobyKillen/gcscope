@@ -56,6 +56,21 @@ No default project is required to browse projects. You can optionally set one wi
 GCScope requests read-only Google Cloud scopes and does not inspect or store
 credential contents.
 
+## Diagnostics
+
+Run a non-interactive authentication and project-discovery check:
+
+```bash
+gcscope --diagnose --debug
+```
+
+GCScope writes a rotating, token-redacted diagnostic log to
+`~/.local/state/gcscope/gcscope.log` on macOS/Linux and the local application-data
+directory on Windows. Use `--log-file PATH` to override it. Inside the TUI,
+`:logs` shows the latest events. Logs include each authentication method attempted,
+HTTP status codes, Google API error bodies, pagination, fallback decisions, and
+project counts; access tokens and credential contents are never logged.
+
 ## Keys
 
 | Key | Action |

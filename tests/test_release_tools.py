@@ -9,7 +9,7 @@ from gcscope import __version__
 
 
 def test_version_is_current_release() -> None:
-    assert __version__ == "1.0.1"
+    assert __version__ == "1.0.2"
 
 
 def test_checksum_manifest(tmp_path: Path) -> None:

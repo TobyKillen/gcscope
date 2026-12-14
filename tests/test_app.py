@@ -179,6 +179,7 @@ def test_command_dispatch(auth_context: AuthContext) -> None:
     app.action_refresh = Mock()  # type: ignore[method-assign]
     app.action_filter = Mock()  # type: ignore[method-assign]
     app.action_help = Mock()  # type: ignore[method-assign]
+    app.action_logs = Mock()  # type: ignore[method-assign]
     app.exit = Mock()  # type: ignore[method-assign]
     app._set_status = Mock()  # type: ignore[method-assign]
 
@@ -192,6 +193,8 @@ def test_command_dispatch(auth_context: AuthContext) -> None:
     app.action_filter.assert_called_once()
     app._run_command(":help")
     app.action_help.assert_called_once()
+    app._run_command(":logs")
+    app.action_logs.assert_called_once()
     app._run_command(":quit")
     app.exit.assert_called_once()
     app._run_command(":not-a-command")
@@ -218,3 +221,20 @@ def test_empty_command_is_ignored(auth_context: AuthContext) -> None:
     app._run_command(None)
     app._run_command("")
     app._run_command(":   ")
+
+
+def test_diagnose_reports_auth_and_projects(
+    monkeypatch: pytest.MonkeyPatch,
+    auth_context: AuthContext,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: object,
+) -> None:
+    monkeypatch.setattr("sys.argv", ["gcscope", "--diagnose", "--log-file", f"{tmp_path}/log"])
+    monkeypatch.setattr(app_module, "discover_auth", lambda _: auth_context)
+    monkeypatch.setattr(app_module, "GCSClient", FakeGCS)
+
+    app_module.main()
+
+    output = capsys.readouterr().out
+    assert "Authentication: OK (test)" in output
+    assert "Project discovery: OK (2 projects)" in output

@@ -112,7 +112,9 @@ def test_list_projects_falls_back_to_gcloud(monkeypatch: pytest.MonkeyPatch) -> 
 def test_gcloud_project_listing_parses_json(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         "gcscope.gcs.subprocess.run",
-        Mock(return_value=Mock(stdout='[{"projectId":"one","name":"One"}]')),
+        Mock(
+            return_value=Mock(stdout='[{"projectId":"one","name":"One"}]', stderr="", returncode=0)
+        ),
     )
 
     assert GCSClient._list_projects_with_gcloud()[0]["projectId"] == "one"

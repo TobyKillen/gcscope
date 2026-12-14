@@ -73,7 +73,11 @@ def test_gcloud_value_handles_missing_binary(monkeypatch: pytest.MonkeyPatch) ->
 
 
 def test_gcloud_value_ignores_unset(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(auth.subprocess, "run", Mock(return_value=Mock(stdout="(unset)\n")))
+    monkeypatch.setattr(
+        auth.subprocess,
+        "run",
+        Mock(return_value=Mock(stdout="(unset)\n", stderr="", returncode=0)),
+    )
     assert auth._gcloud_value("project") is None
 
 
