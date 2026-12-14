@@ -66,9 +66,7 @@ def _load_file(path: Path) -> tuple[Credentials, str | None]:
     return credentials, project
 
 
-def _gcloud_refresh_handler(
-    _request: Any, _scopes: Any = None
-) -> tuple[str, datetime]:
+def _gcloud_refresh_handler(_request: Any, _scopes: Any = None) -> tuple[str, datetime]:
     token = _run_gcloud("auth", "print-access-token", timeout=30)
     if not token:
         raise google.auth.exceptions.RefreshError(  # type: ignore[no-untyped-call]
