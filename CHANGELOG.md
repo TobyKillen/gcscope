@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to GCScope will be documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project intends
+to use [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Read-only, keyboard-first GCS terminal browser.
+- Project → bucket → nested prefix → object navigation.
+- k9s-inspired command, filter, help, and back-navigation journeys.
+- Application Default Credentials preflight and project discovery.
+- Asynchronous refresh with a two-second interval.
+- Catppuccin Mocha-inspired terminal palette.
+- Automated tests, coverage enforcement, linting, typing, packaging, and CI.
+
+[Unreleased]: https://github.com/TobyKillen/gcscope/commits/master
