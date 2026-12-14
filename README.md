@@ -19,6 +19,15 @@ back exactly one level. Repeated `Esc` always returns to Projects.
 
 ## Run locally
 
+### Standalone binary
+
+Download the archive for your operating system and architecture from the
+[latest GitHub release](https://github.com/TobyKillen/gcscope/releases/latest),
+extract it, and place `gcscope` (or `gcscope.exe`) somewhere on your `PATH`.
+Every release includes a `SHA256SUMS` manifest for integrity verification.
+
+### Python tool
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e .
