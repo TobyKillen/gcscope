@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import re
 from dataclasses import replace
 from datetime import datetime
@@ -14,7 +15,10 @@ from textual.containers import Horizontal, Vertical
 from textual.widgets import DataTable, Footer, Input, Label, Static
 
 from .auth import AuthContext, CredentialError, discover_auth
+from .diagnostics import LOGGER_NAME, configure_logging, log_path, tail_log
 from .gcs import Entry, GCSClient, Project
+
+logger = logging.getLogger(LOGGER_NAME + ".app")
 
 APP_CSS = """
 Screen { background: #1e1e2e; color: #cdd6f4; }
@@ -62,6 +66,7 @@ COMMANDS: dict[str, str] = {
     "refresh": "reload the current resource view",
     "filter": "filter resources in the current view",
     "help": "show keyboard and command help",
+    "logs": "show recent authentication and API diagnostics",
     "quit": "exit GCScope",
 }
 
@@ -183,6 +188,7 @@ class GCScope(App[None]):
                 else self.client.list_objects(self.bucket, self.prefix)
             )
         except Exception as exc:
+            logger.exception("event=resource_refresh_failed")
             self.call_from_thread(self._show_error, exc)
             self._refreshing = False
             return
@@ -348,6 +354,8 @@ class GCScope(App[None]):
             self.action_filter()
         elif command in {"help", "h", "?"}:
             self.action_help()
+        elif command in {"logs", "log", "diagnostics", "diag"}:
+            self.action_logs()
         elif command in {"quit", "q", "exit"}:
             self.exit()
         else:
@@ -359,6 +367,7 @@ class GCScope(App[None]):
         try:
             projects = self.client.list_projects()
         except Exception as exc:
+            logger.exception("event=project_refresh_failed")
             self.call_from_thread(self._show_error, exc)
             return
         self.call_from_thread(self._show_projects, projects)
@@ -512,6 +521,17 @@ class GCScope(App[None]):
             table.add_row(Text(key, style=f"bold {SOFKA_MAUVE}"), action)
         self._set_status("Help  •  esc to return")
 
+    def action_logs(self) -> None:
+        self.help_return_mode = self.view_mode
+        self.view_mode = "help"
+        self.crumb_label.update("Diagnostics")
+        table = self.resource_table
+        table.clear(columns=True)
+        table.add_columns("RECENT DIAGNOSTIC EVENTS")
+        for line in tail_log():
+            table.add_row(line)
+        self._set_status(f"Log: {log_path()}  •  esc to return")
+
     def _command_matches(self, prefix: str) -> list[str]:
         return [command for command in COMMANDS if command.startswith(prefix)]
 
@@ -633,11 +653,34 @@ def _display_time(value: datetime | None) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Browse Google Cloud Storage from your terminal")
     parser.add_argument("--project", help="override the detected Google Cloud project")
+    parser.add_argument("--diagnose", action="store_true", help="test auth and project discovery")
+    parser.add_argument("--debug", action="store_true", help="enable verbose diagnostic logging")
+    parser.add_argument("--log-file", help="override the diagnostic log path")
     args = parser.parse_args()
+    try:
+        diagnostic_log = configure_logging(args.log_file, debug=args.debug)
+    except OSError as exc:
+        parser.exit(2, f"gcscope: unable to create diagnostic log: {exc}\n")
     try:
         auth = discover_auth(args.project)
     except CredentialError as exc:
-        parser.exit(2, f"gcscope: {exc}\n")
+        parser.exit(2, f"gcscope: AUTH FAILED: {exc}\nDiagnostic log: {diagnostic_log}\n")
+    if args.diagnose:
+        print(f"Authentication: OK ({auth.source})")
+        print(f"Active gcloud account: {auth.account or 'not configured'}")
+        print(f"Default project: {auth.project or 'not configured (not required)'}")
+        try:
+            projects = GCSClient(auth).list_projects()
+        except Exception as exc:
+            logger.exception("event=diagnosis_failed")
+            parser.exit(
+                1,
+                f"Project discovery: FAILED ({type(exc).__name__}: {exc})\n"
+                f"Diagnostic log: {diagnostic_log}\n",
+            )
+        print(f"Project discovery: OK ({len(projects)} projects)")
+        print(f"Diagnostic log: {diagnostic_log}")
+        return
     GCScope(auth).run()
 
 

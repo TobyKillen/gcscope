@@ -6,6 +6,15 @@ to use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-14
+
+### Added
+
+- Token-redacted rotating audit logs for authentication, Google API calls, errors,
+  pagination, fallback decisions, and resource counts.
+- `--diagnose`, `--debug`, and `--log-file` command-line diagnostics.
+- An inline `:logs` view for recent diagnostic events.
+
 ## [1.0.1] - 2026-12-14
 
 ### Fixed
@@ -28,6 +37,7 @@ to use [Semantic Versioning](https://semver.org/).
 - Catppuccin Mocha-inspired terminal palette.
 - Automated tests, coverage enforcement, linting, typing, packaging, and CI.
 
-[Unreleased]: https://github.com/TobyKillen/gcscope/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/TobyKillen/gcscope/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/TobyKillen/gcscope/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/TobyKillen/gcscope/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/TobyKillen/gcscope/releases/tag/v1.0.0
