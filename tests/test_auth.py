@@ -9,6 +9,10 @@ import pytest
 from gcscope import auth
 
 
+def test_auth_requests_cloud_platform_scope() -> None:
+    assert auth.SCOPES == ("https://www.googleapis.com/auth/cloud-platform",)
+
+
 def test_discover_auth_prefers_explicit_project(monkeypatch: pytest.MonkeyPatch) -> None:
     credentials = Mock()
     monkeypatch.setattr(auth, "_discover_credentials", lambda: (credentials, "adc-project", "test"))

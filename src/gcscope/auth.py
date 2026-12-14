@@ -15,10 +15,7 @@ from google.oauth2.credentials import Credentials as UserCredentials
 
 from .diagnostics import LOGGER_NAME
 
-SCOPES = (
-    "https://www.googleapis.com/auth/devstorage.read_only",
-    "https://www.googleapis.com/auth/cloud-platform.read-only",
-)
+SCOPES = ("https://www.googleapis.com/auth/cloud-platform",)
 logger = logging.getLogger(LOGGER_NAME + ".auth")
 
 

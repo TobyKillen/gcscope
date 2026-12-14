@@ -53,8 +53,10 @@ No default project is required to browse projects. You can optionally set one wi
 `gcloud config set project YOUR_PROJECT_ID` or override it with
 `gcscope --project PROJECT_ID`.
 
-GCScope requests read-only Google Cloud scopes and does not inspect or store
-credential contents.
+GCScope requests the standard Google Cloud `cloud-platform` OAuth scope so that
+credential discovery works consistently across organisations. The application
+itself remains read-only: it only calls list/get APIs and does not inspect or
+store credential contents.
 
 ## Diagnostics
 
