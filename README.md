@@ -8,6 +8,8 @@ A fast, keyboard-first terminal viewer for Google Cloud Storage. GCScope uses
 Google Application Default Credentials already configured on your machine and
 starts in read-only mode.
 
+![GCScope listing the contents of a bucket folder, using demo data](docs/screenshot.png)
+
 GCScope starts at the project list. The navigation hierarchy is:
 
 ```text
