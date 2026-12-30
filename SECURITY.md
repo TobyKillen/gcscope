@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-Until GCScope reaches 1.0, security fixes are provided for the latest release
-only.
+Security fixes are provided for the latest release only.
 
 ## Reporting a vulnerability
 
