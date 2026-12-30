@@ -6,6 +6,10 @@ to use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Allow Textual versions up to 8.
+
 ## [1.0.3] - 2026-12-14
 
 ### Changed
